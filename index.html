@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiblioMiraflores</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="barra-navegacion">
+    <div class="contenedor barra-navegacion__inner">
+      <span class="marca">BiblioMiraflores</span>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-lista">
+          <li>
+            <button type="button" class="nav-btn activo" data-pantalla="estudiantes" aria-current="page">Estudiantes</button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-pantalla="adultos">Adultos mayores</button>
+          </li>
+          <li>
+            <button type="button" class="nav-btn" data-pantalla="familias">Familias</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor main-contenido" tabindex="-1">
+    <section id="vista-estudiantes" class="pantalla" aria-labelledby="titulo-estudiantes">
+      <div class="fila-encabezado-estudiantes">
+        <h1 id="titulo-estudiantes" class="titulo-principal">Reserva</h1>
+        <div class="selector-tipo" role="group" aria-label="Tipo de recurso">
+          <button type="button" class="btn-tipo activo" data-tipo="libros" aria-pressed="true">Libros</button>
+          <button type="button" class="btn-tipo" data-tipo="salas" aria-pressed="false">Salas de estudio</button>
+        </div>
+      </div>
+
+      <div class="bloque-ayuda">
+        <p id="texto-ayuda-estudiantes" class="texto-ayuda">
+          Desde esta pantalla puedes reservar libros o salas de estudio sin hacer cola. Elige primero si buscas libros o salas en los botones superiores, luego selecciona la fecha en el calendario y confirma tu reserva directamente en la tarjeta que prefieras.
+        </p>
+        <div class="controles-voz">
+          <button type="button" class="btn-escuchar" data-texto-id="texto-ayuda-estudiantes">Escuchar</button>
+          <div class="selector-velocidad" hidden>
+            <span class="etiqueta-velocidad">Velocidad:</span>
+            <button type="button" class="btn-velocidad" data-velocidad="0.75" aria-pressed="false">Lenta</button>
+            <button type="button" class="btn-velocidad activo" data-velocidad="1" aria-pressed="true">Normal</button>
+          </div>
+        </div>
+        <div class="mensaje-voz" role="status" hidden></div>
+      </div>
+
+      <div class="barra-fecha">
+        <label for="input-fecha" class="label-fecha">Escoge la fecha</label>
+        <input type="date" id="input-fecha" class="input-fecha">
+        <p id="resumen-estudiantes" class="resumen-estudiantes" role="status"></p>
+      </div>
+
+      <div id="caja-ia-sugerencia" class="caja-ia" aria-labelledby="titulo-ia-sugerencia">
+        <h2 id="titulo-ia-sugerencia" class="caja-ia__titulo">Sugerencia del asistente</h2>
+        <p id="texto-ia-sugerencia" class="caja-ia__texto"></p>
+        <div id="botones-ia-sugerencia" class="caja-ia__acciones">
+          <button type="button" id="btn-ia-aceptar" class="btn-primario">Aceptar</button>
+          <button type="button" id="btn-ia-otra" class="btn-secundario">Ver otra</button>
+          <button type="button" id="btn-ia-rechazar" class="btn-secundario">No, gracias</button>
+        </div>
+      </div>
+
+      <div id="confirmacion-estudiantes" class="mensaje-estado" role="status" hidden></div>
+
+      <div id="grid-estudiantes" class="grid-estudiantes"></div>
+    </section>
+
+    <section id="vista-adultos" class="pantalla pantalla-adultos" aria-labelledby="titulo-adultos" hidden>
+      <h1 id="titulo-adultos" class="titulo-gigante">TALLERES</h1>
+
+      <div class="bloque-ayuda bloque-ayuda--grande">
+        <p id="texto-ayuda-adultos" class="texto-ayuda texto-ayuda--grande">
+          Bienvenido a los talleres gratuitos de BiblioMiraflores. En cada recuadro verá el nombre y la foto del profesor en la esquina superior derecha, el horario y los cupos disponibles en el centro, y el botón para inscribirse abajo. Si cambia de opinión, puede anular su inscripción con el mismo botón.
+        </p>
+        <div class="controles-voz">
+          <button type="button" class="btn-escuchar btn-escuchar--grande" data-texto-id="texto-ayuda-adultos">Escuchar</button>
+          <div class="selector-velocidad" hidden>
+            <span class="etiqueta-velocidad">Velocidad:</span>
+            <button type="button" class="btn-velocidad btn-velocidad--grande" data-velocidad="0.75" aria-pressed="false">Lenta</button>
+            <button type="button" class="btn-velocidad btn-velocidad--grande activo" data-velocidad="1" aria-pressed="true">Normal</button>
+          </div>
+        </div>
+        <div class="mensaje-voz" role="status" hidden></div>
+      </div>
+
+      <div id="confirmacion-adultos" class="mensaje-estado mensaje-estado--grande" role="status" hidden></div>
+
+      <div id="grid-talleres" class="grid-talleres"></div>
+    </section>
+
+    <section id="vista-familias" class="pantalla pantalla-familias" aria-labelledby="titulo-familias" hidden>
+      <h1 id="titulo-familias" class="titulo-principal">Actividades para niños</h1>
+
+      <div class="bloque-ayuda">
+        <p id="texto-ayuda-familias" class="texto-ayuda texto-familias">
+          Encuentra actividades pensadas para la edad de tu hijo o hija. Selecciona un rango de edad en los botones de abajo, revisa el horario y los cupos disponibles, y pulsa el botón para inscribirlo en pocos segundos desde tu celular.
+        </p>
+        <div class="controles-voz">
+          <button type="button" class="btn-escuchar btn-escuchar--familias" data-texto-id="texto-ayuda-familias">Escuchar</button>
+          <div class="selector-velocidad" hidden>
+            <span class="etiqueta-velocidad">Velocidad:</span>
+            <button type="button" class="btn-velocidad btn-velocidad--familias" data-velocidad="0.75" aria-pressed="false">Lenta</button>
+            <button type="button" class="btn-velocidad btn-velocidad--familias activo" data-velocidad="1" aria-pressed="true">Normal</button>
+          </div>
+        </div>
+        <div class="mensaje-voz" role="status" hidden></div>
+      </div>
+
+      <div class="filtros-edad" role="group" aria-label="Filtrar por edad">
+        <button type="button" class="btn-edad activo" data-edad="3 a 5 años" aria-pressed="true">3 a 5 años</button>
+        <button type="button" class="btn-edad" data-edad="6 a 8 años" aria-pressed="false">6 a 8 años</button>
+        <button type="button" class="btn-edad" data-edad="9 a 12 años" aria-pressed="false">9 a 12 años</button>
+      </div>
+
+      <div id="confirmacion-familias" class="mensaje-estado" role="status" hidden></div>
+
+      <div class="layout-familias">
+        <div id="lista-actividades" class="lista-actividades"></div>
+
+        <aside class="panel-asistente" aria-labelledby="titulo-asistente">
+          <h2 id="titulo-asistente" class="panel-asistente__titulo">Asistente de la biblioteca</h2>
+          <p class="aviso-asistente">
+            Este asistente solo responde consultas informativas. No puede inscribir ni modificar reservas; para eso usa los botones de la página.
+          </p>
+
+          <div class="preguntas-sugeridas" role="group" aria-label="Preguntas sugeridas">
+            <button type="button" class="btn-sugerencia" data-pregunta="¿Cómo reservo una sala?">¿Cómo reservo una sala?</button>
+            <button type="button" class="btn-sugerencia" data-pregunta="¿Qué talleres hay?">¿Qué talleres hay?</button>
+            <button type="button" class="btn-sugerencia" data-pregunta="¿Cuántos libros puedo reservar?">¿Cuántos libros puedo reservar?</button>
+          </div>
+
+          <form id="form-asistente" class="form-asistente" novalidate>
+            <label for="input-pregunta" class="label-asistente">Escribe tu pregunta</label>
+            <input type="text" id="input-pregunta" class="input-asistente" placeholder="Ejemplo: ¿Qué talleres hay?">
+            <button type="submit" class="btn-primario btn-familias-accion">Preguntar</button>
+          </form>
+
+          <div id="error-asistente" class="mensaje-error" role="status" hidden></div>
+
+          <div id="respuesta-asistente" class="respuesta-asistente" role="status" hidden></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
